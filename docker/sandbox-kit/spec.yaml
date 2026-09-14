@@ -1,0 +1,23 @@
+schemaVersion: "1"
+kind: mixin
+name: synodos-play-superpowers
+displayName: Synodos Play Superpowers
+description: Install the pinned Superpowers plugin for Codex.
+
+caps:
+  network:
+    allow:
+      - github.com
+      - api.github.com
+      - codeload.github.com
+      - objects.githubusercontent.com
+      - raw.githubusercontent.com
+
+commands:
+  install:
+    - command: >-
+        codex plugin marketplace add jonaswre/superpowers
+        --ref f9dfb223ba683512d1fd7ae628f7efec3840699a
+        && codex plugin add superpowers@superpowers-dev
+      user: "1000"
+      description: Install Superpowers from the requested repository.
